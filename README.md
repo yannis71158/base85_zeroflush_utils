@@ -47,3 +47,10 @@ a multiple of 4.
 - `decode(text: str) -> bytes` — decode a Z85 string whose length is a
 multiple of 5.
 - `Z85Error(ValueError)` — raised for malformed input.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
